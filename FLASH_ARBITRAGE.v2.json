@@ -1,0 +1,248 @@
+{
+  "schema": "FLASH_LOAN_ARBITRAGE.v2",
+  "license": "JSSH-2026-0001",
+  "status": "PLANNED",
+  "execution": "NOT_EXECUTED",
+  "design": "CONVENTIONAL_NO_CUSTOM_TECH",
+  "merge_policy": "NO_CROSS_CHAIN_MERGE",
+
+  "provenance": {
+    "this_worktree_scan": {
+      "root": "/workspace/chats/b2d8631d4d9d9f742cdfd77e",
+      "entries_present": [
+        "AUGUSTINUS/",
+        "AUGUSTINUS_KERNEL.json",
+        "FLASH_ARBITRAGE.json",
+        "FLASH_ARBITRAGE.v1.json",
+        "audit/"
+      ],
+      "arbitrage_source_files_present": false,
+      "missing_here": [
+        "MEV_PRIDE.json",
+        "YIELDFLOW_ZERO_MEV_CONTROL_PLANE.html",
+        "zero_arbitrage_dry_run.py",
+        "docs/ZERO_ARBITRAGE_DRY_RUN.v3.json"
+      ],
+      "scope_note": "This scan covers only this chat worktree; operator-side Library is not mounted here."
+    },
+    "operator_report": {
+      "source": "operator message",
+      "verified_by": "OPERATOR_REPORT",
+      "hash_provided": false,
+      "reverified_here": false
+    }
+  },
+
+  "isolation_rules": [
+    "each profile keeps its own chain, dex set, units and guards",
+    "no polygon value is reused on ethereum and vice versa",
+    "shared sections define process only, never numeric market values",
+    "carried-over values are never deleted or rewritten, only annotated"
+  ],
+
+  "profiles": {
+    "polygon_mev": {
+      "source_file": "MEV_PRIDE.json",
+      "source_status": "CARRIED_OVER_FROM_OPERATOR_REPORT",
+      "reverified_here": false,
+      "network": {
+        "name": "polygon",
+        "chain_id": 137,
+        "chain_id_status": "STANDARD_ID_REQUIRES_CONFIRMATION"
+      },
+      "dexes": ["uniswap", "quickswap", "sushiswap"],
+      "pairs": [
+        {
+          "pair": "WPOL/USDC",
+          "leg_a": { "dex": "uniswap", "version": "v3" },
+          "leg_b": { "dex": "quickswap", "version": "v2" },
+          "token_addresses": "PRESENT_IN_SOURCE_NOT_TRANSFERRED",
+          "pool_addresses": "PRESENT_IN_SOURCE_NOT_TRANSFERRED",
+          "fee_config": "PRESENT_IN_SOURCE_NOT_TRANSFERRED",
+          "status": "CARRIED_OVER"
+        },
+        {
+          "pair": "WPOL/USDT",
+          "leg_a": { "dex": "quickswap", "version": "v2" },
+          "leg_b": { "dex": "sushiswap", "version": "v2" },
+          "token_addresses": "PRESENT_IN_SOURCE_NOT_TRANSFERRED",
+          "pool_addresses": "PRESENT_IN_SOURCE_NOT_TRANSFERRED",
+          "fee_config": "PRESENT_IN_SOURCE_NOT_TRANSFERRED",
+          "status": "CARRIED_OVER"
+        },
+        {
+          "pair": "WETH/USDC",
+          "leg_a": { "dex": "uniswap", "version": "v3" },
+          "leg_b": { "dex": "quickswap", "version": "v2" },
+          "token_addresses": "PRESENT_IN_SOURCE_NOT_TRANSFERRED",
+          "pool_addresses": "PRESENT_IN_SOURCE_NOT_TRANSFERRED",
+          "fee_config": "PRESENT_IN_SOURCE_NOT_TRANSFERRED",
+          "status": "CARRIED_OVER"
+        }
+      ],
+      "scan": { "interval_ms": 2000 },
+      "thresholds": { "min_spread_percent": 0.46 },
+      "execution_params": { "gas_limit": 800000 },
+      "resilience": {
+        "max_consecutive_failures": 3,
+        "circuit_breaker_ms": 60000
+      },
+      "executable_flag": {
+        "value_in_source": true,
+        "interpretation": "CONFIG_FLAG_ONLY",
+        "on_chain_executable": "UNKNOWN",
+        "note": "flag retained unmodified; it does not prove current on-chain executability"
+      },
+      "unknowns": [
+        "current pool liquidity",
+        "current price and spread",
+        "current dex fees",
+        "token decimals per pair",
+        "on-chain executability"
+      ]
+    },
+
+    "ethereum_aave": {
+      "source": "past conversation record",
+      "source_status": "DESIGN_RECORD",
+      "reverified_here": false,
+      "network": {
+        "name": "ethereum-mainnet",
+        "chain_id": 1,
+        "rpc_url": "https://ethereum-rpc.publicnode.com",
+        "rpc_status": "CONFIRMED_DEFAULT_FROM_ZERO_CORE"
+      },
+      "flash_loan": {
+        "provider": "aave_v3",
+        "method": "flashLoanSimple",
+        "method_signature": "flashLoanSimple(address,address,uint256,bytes,uint16)",
+        "signature_status": "VERIFY_AGAINST_DEPLOYED_ABI",
+        "asset": "WETH",
+        "asset_address": null,
+        "asset_address_status": "UNVERIFIED_REQUIRES_CHAIN_LOOKUP",
+        "pool_address": null,
+        "pool_address_status": "UNVERIFIED_REQUIRES_CHAIN_LOOKUP",
+        "receiver_contract": null,
+        "receiver_contract_status": "NOT_DEPLOYED",
+        "premium_bps": null,
+        "premium_bps_status": "CURRENT_VALUE_UNKNOWN"
+      },
+      "requested_amount": {
+        "value": 50000,
+        "unit": "WETH",
+        "status": "DESIGN_TARGET_ONLY",
+        "borrowability": "UNKNOWN",
+        "note": "sanitised design figure from past record; not a live quote"
+      },
+      "path": ["WETH", "USDC", "WETH"],
+      "route_candidates": ["LI.FI"],
+      "route_status": "CANDIDATE_ONLY",
+      "unknowns": [
+        "current aave premium",
+        "weth/usdc pool liquidity and fees",
+        "li.fi route availability for this size",
+        "50000 WETH borrowability",
+        "receiver contract implementation and deployment"
+      ]
+    }
+  },
+
+  "guards": {
+    "human_approval": "REQUIRED",
+    "approval_token": "APPROVE",
+    "dry_run": true,
+    "simulate_before_send": true,
+    "abort_on": [
+      "net_profit <= 0",
+      "simulation_revert",
+      "gas_price > gas_ceiling_gwei",
+      "slippage_bps > max_slippage_bps",
+      "deadline_expired",
+      "amount > max_loan_wei"
+    ],
+    "max_loan_wei": null,
+    "gas_ceiling_gwei": null,
+    "max_slippage_bps": 50,
+    "deadline_seconds": 30,
+    "private_key_handling": "NEVER_IN_JSON_NEVER_IN_OUTPUT",
+    "profile_flag_policy": "source flags are preserved; effective mode stays dry_run until human APPROVE"
+  },
+
+  "shared_process": {
+    "state_machine": [
+      { "state": "IDLE", "next": "PRECHECK" },
+      { "state": "PRECHECK", "next": "QUOTE", "abort": "GUARD_FAILED" },
+      { "state": "QUOTE", "next": "SIMULATE", "abort": "NO_ROUTE" },
+      { "state": "SIMULATE", "next": "AWAIT_APPROVAL", "abort": "SIMULATION_REVERT" },
+      { "state": "AWAIT_APPROVAL", "next": "SEND", "abort": "APPROVAL_DENIED" },
+      { "state": "SEND", "next": "VERIFY", "abort": "TX_FAILED" },
+      { "state": "VERIFY", "next": "SETTLE", "abort": "REVERTED" },
+      { "state": "SETTLE", "next": "REPORT", "abort": "UNKNOWN" }
+    ],
+    "preflight": [
+      "confirm profile.chain_id matches the rpc endpoint",
+      "confirm every pool address resolves to deployed code",
+      "confirm token decimals and fee config per pair",
+      "confirm receiver contract deployed and approved (ethereum profile)",
+      "simulate full call via eth_call",
+      "confirm net_profit > min_net_profit_wei"
+    ],
+    "economics": {
+      "gross_profit_formula": "sell_out_amount - repay_amount",
+      "repay_amount_formula": "loan_amount * (1 + premium_bps / 10000)",
+      "net_profit_formula": "gross - premium - buy_fee - sell_fee - gas - slippage_buffer",
+      "guaranteed_profit": false
+    },
+    "report": {
+      "schema": "FLASH_ARBITRAGE_REPORT.v1",
+      "fields": [
+        "profile",
+        "chain_id",
+        "block_number",
+        "pair",
+        "amount",
+        "gross_profit",
+        "costs",
+        "net_profit",
+        "gas_used",
+        "tx_hash",
+        "status"
+      ]
+    }
+  },
+
+  "pending_reconciliation": [
+    {
+      "file": "zero_arbitrage_dry_run.py",
+      "name_and_sha_recorded_in_past_log": true,
+      "sha256_value": "RECORDED_ELSEWHERE_NOT_PROVIDED",
+      "body_obtained_here": false,
+      "action": "compare against this schema before any reuse"
+    },
+    {
+      "file": "docs/ZERO_ARBITRAGE_DRY_RUN.v3.json",
+      "name_and_sha_recorded_in_past_log": true,
+      "sha256_value": "RECORDED_ELSEWHERE_NOT_PROVIDED",
+      "body_obtained_here": false,
+      "action": "compare against this schema before any reuse"
+    }
+  ],
+
+  "unknowns": [
+    "aave current premium",
+    "all pool liquidity, price and fee data",
+    "current arbitrage opportunity and net profit",
+    "receiver contract implementation and deployment state",
+    "50000 WETH borrowability",
+    "polygon token/pool addresses (present in source, not transferred)",
+    "dry-run script bodies and their hashes"
+  ],
+
+  "next_action": [
+    "transfer polygon token/pool addresses and fee config from MEV_PRIDE.json as-is",
+    "paste zero_arbitrage_dry_run.py and docs/ZERO_ARBITRAGE_DRY_RUN.v3.json (or their sha256) for reconciliation",
+    "keep polygon and ethereum profiles separate until both are verified",
+    "run dry_run simulation only",
+    "require human APPROVE before any send"
+  ]
+}

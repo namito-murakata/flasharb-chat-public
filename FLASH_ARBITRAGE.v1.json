@@ -1,0 +1,181 @@
+{
+  "schema": "FLASH_LOAN_ARBITRAGE.v1",
+  "license": "JSSH-2026-0001",
+  "status": "PLANNED",
+  "execution": "NOT_EXECUTED",
+  "design": "CONVENTIONAL_NO_CUSTOM_TECH",
+
+  "data_inheritance": {
+    "source_of_truth": "workspace scan (this chat)",
+    "found": [
+      {
+        "key": "evm_adapter_path",
+        "value": "/root/JSSH/ZER/cardano/evm_json/index.js",
+        "origin": "/root/.SyStEm.js L1060",
+        "status": "CONFIRMED"
+      },
+      {
+        "key": "default_rpc",
+        "value": "https://ethereum-rpc.publicnode.com",
+        "origin": "/root/.SyStEm.js EVM adapter default",
+        "status": "CONFIRMED"
+      },
+      {
+        "key": "transaction_signing",
+        "value": "NOT_PRESENT_IN_ADAPTER_SNAPSHOT",
+        "status": "UNKNOWN"
+      }
+    ],
+    "not_found": [
+      "previous arbitrage route data",
+      "dex pair addresses",
+      "historical profit/calldata records",
+      "private key / signer location"
+    ],
+    "policy": "NO_INVENTED_VALUES"
+  },
+
+  "network": {
+    "name": "ethereum-mainnet",
+    "chain_id": 1,
+    "rpc_url": "https://ethereum-rpc.publicnode.com",
+    "rpc_status": "CONFIRMED_DEFAULT",
+    "confirmations_required": 1,
+    "gas_price_source": "eth_gasPrice"
+  },
+
+  "flash_loan": {
+    "provider": "aave_v3",
+    "pool_address": null,
+    "pool_address_status": "UNVERIFIED_REQUIRES_CHAIN_LOOKUP",
+    "method": "flashLoanSimple",
+    "method_signature": "flashLoanSimple(address,address,uint256,bytes,uint16)",
+    "signature_status": "VERIFY_AGAINST_DEPLOYED_ABI",
+    "asset": "WETH",
+    "asset_address": null,
+    "asset_address_status": "UNVERIFIED_REQUIRES_CHAIN_LOOKUP",
+    "amount_wei": null,
+    "amount_status": "UNSET",
+    "premium_bps": 5,
+    "premium_bps_status": "STANDARD_AAVE_V3_VALUE_VERIFY_ON_CHAIN",
+    "receiver_contract": null,
+    "receiver_contract_status": "NOT_DEPLOYED"
+  },
+
+  "route": {
+    "type": "two_leg_spot",
+    "buy": {
+      "dex": null,
+      "dex_status": "UNSET",
+      "pool_address": null,
+      "token_in": null,
+      "token_out": null,
+      "fee_tier_bps": null
+    },
+    "sell": {
+      "dex": null,
+      "dex_status": "UNSET",
+      "pool_address": null,
+      "token_in": null,
+      "token_out": null,
+      "fee_tier_bps": null
+    },
+    "route_status": "UNSET"
+  },
+
+  "economics": {
+    "gross_profit_formula": "sell_out_amount - repay_amount",
+    "repay_amount_formula": "loan_amount * (1 + premium_bps / 10000)",
+    "costs": [
+      "flash_loan_premium",
+      "buy_dex_fee",
+      "sell_dex_fee",
+      "gas_cost",
+      "slippage_buffer"
+    ],
+    "net_profit_formula": "gross_profit - flash_loan_premium - buy_fee - sell_fee - gas_cost - slippage_buffer",
+    "min_net_profit_wei": null,
+    "min_net_profit_status": "UNSET",
+    "profit_estimate": null,
+    "profit_estimate_status": "NOT_COMPUTED",
+    "guaranteed_profit": false
+  },
+
+  "guards": {
+    "human_approval": "REQUIRED",
+    "approval_token": "APPROVE",
+    "dry_run": true,
+    "simulate_before_send": true,
+    "abort_on": [
+      "net_profit <= 0",
+      "simulation_revert",
+      "gas_price > gas_ceiling_gwei",
+      "slippage_bps > max_slippage_bps",
+      "deadline_expired",
+      "amount > max_loan_wei"
+    ],
+    "max_loan_wei": null,
+    "gas_ceiling_gwei": null,
+    "max_slippage_bps": 50,
+    "deadline_seconds": 30,
+    "private_key_handling": "NEVER_IN_JSON_NEVER_IN_OUTPUT"
+  },
+
+  "state_machine": [
+    { "state": "IDLE", "next": "PRECHECK" },
+    { "state": "PRECHECK", "next": "QUOTE", "abort": "GUARD_FAILED" },
+    { "state": "QUOTE", "next": "SIMULATE", "abort": "NO_ROUTE" },
+    { "state": "SIMULATE", "next": "AWAIT_APPROVAL", "abort": "SIMULATION_REVERT" },
+    { "state": "AWAIT_APPROVAL", "next": "SEND", "abort": "APPROVAL_DENIED" },
+    { "state": "SEND", "next": "VERIFY", "abort": "TX_FAILED" },
+    { "state": "VERIFY", "next": "SETTLE", "abort": "REVERTED" },
+    { "state": "SETTLE", "next": "REPORT", "abort": "UNKNOWN" }
+  ],
+
+  "preflight": [
+    "confirm chain_id == 1",
+    "confirm pool_address non-null and code exists at address",
+    "confirm receiver_contract deployed and approved",
+    "confirm asset decimals and balance of receiver",
+    "confirm both pool addresses exist and have liquidity",
+    "confirm router/settlement path supports the token pair",
+    "simulate full call via eth_call",
+    "confirm net_profit > min_net_profit_wei"
+  ],
+
+  "report": {
+    "schema": "FLASH_ARBITRAGE_REPORT.v1",
+    "fields": [
+      "chain_id",
+      "block_number",
+      "route",
+      "loan_amount_wei",
+      "gross_profit_wei",
+      "costs_wei",
+      "net_profit_wei",
+      "gas_used",
+      "tx_hash",
+      "status"
+    ]
+  },
+
+  "unknowns": [
+    "pool_address",
+    "asset_address",
+    "receiver_contract",
+    "dex/pool selection",
+    "loan amount",
+    "min_net_profit_wei",
+    "gas_ceiling_gwei",
+    "signer / key location",
+    "previous arbitrage history and pair data"
+  ],
+
+  "next_action": [
+    "fill network/flash_loan/route fields from verified chain data",
+    "set guards.max_loan_wei and min_net_profit_wei",
+    "deploy receiver contract (out of scope here)",
+    "run dry_run simulation only",
+    "require human APPROVE before any send"
+  ]
+}

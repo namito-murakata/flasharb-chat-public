@@ -1,0 +1,389 @@
+{
+  "schema": "FLASH_LOAN_ARBITRAGE.v4",
+  "license": "JSSH-2026-0001",
+  "status": "PLANNED",
+  "execution": "NOT_EXECUTED",
+  "design": "CONVENTIONAL_NO_CUSTOM_TECH",
+  "merge_policy": "NO_CROSS_CHAIN_MERGE",
+
+  "provenance": {
+    "reviewed_documents": [
+      { "name": "MEV_PRIDE.json", "bytes": 4812, "role": "POLYGON_SOURCE", "read_here": true },
+      { "name": "zero_arbitrage_dry_run.py", "bytes": 29400, "role": "ETHEREUM_GENERATOR", "writes": "docs/ZERO_ARBITRAGE_DRY_RUN.v4.json", "read_here": true },
+      { "name": "ZERO_ARBITRAGE_DRY_RUN.v1.json", "bytes": 11252, "created_utc": "2026-11-22T21:35:19Z", "declared_content_sha256": "58152f205c9e23064bba922a7b66679f3fed0c271c18c32719e93b4234ea09a9", "read_here": true },
+      { "name": "ZERO_ARBITRAGE_DRY_RUN.v2.json", "bytes": 11262, "created_utc": "2026-11-22T21:48:22Z", "declared_content_sha256": "345aa64e8211237b4bb1c67fd85df2ee9ed4551419d2a6acde84675594797a0e", "read_here": true },
+      { "name": "ZERO_ARBITRAGE_DRY_RUN.v3.json", "bytes": 13479, "created_utc": "2026-11-22T21:52:48Z", "declared_content_sha256": "93170db9d86ca8bb84c14937809cff8c61a401e5dc8f12fa6f7bcafd67e088db", "read_here": true, "role": "BASELINE_SNAPSHOT" }
+    ],
+    "file_level_sha256_computed": false,
+    "note": "documents were read as text; file-level hashes were not recomputed here"
+  },
+
+  "isolation_rules": [
+    "each profile keeps its own chain, dex set, units and guards",
+    "no polygon value is reused on ethereum and vice versa",
+    "shared sections define process only, never numeric market values",
+    "carried-over values are never deleted or rewritten, only annotated",
+    "identical numbers on different chains stay separate"
+  ],
+
+  "profiles": {
+    "polygon_mev": {
+      "source_file": "MEV_PRIDE.json",
+      "source_status": "OBTAINED_VERBATIM",
+      "reverified_here": false,
+      "identity": {
+        "handle": "LuciFeR0x0systeM",
+        "bot_name": "SOVEREIGN_ARB_ENGINE",
+        "version": "3.0.0"
+      },
+      "network": {
+        "chain": "polygon",
+        "chain_id": 137,
+        "chain_id_status": "STANDARD_ID_NOT_IN_SOURCE",
+        "rpc": "https://polygon-bor-rpc.publicnode.com",
+        "contract": "0xf531BAf80C88868157d8a39050C756cb51244931",
+        "explorer": "https://polygonscan.com/tx/"
+      },
+      "strategy_mode": "φ_resonance",
+      "dex_targets": ["uniswap", "quickswap", "sushiswap"],
+      "pairs": [
+        {
+          "label": "WPOL/USDC",
+          "base": "USDC",
+          "quote": "WPOL",
+          "base_address": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+          "quote_address": "0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270",
+          "asset_address": "0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270",
+          "counter_address": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+          "uni_fee": 500,
+          "dex_a": "uniswap",
+          "dex_b": "quickswap",
+          "pools": { "uniswap_v3": "0xA374094527e1673A86dE625aa59517c5dE346d32", "quickswap_v2": "0x6e7a5FAFcec6BB1e78bAE2A1F0B612012BF14827" },
+          "native_base": true,
+          "price_sanity_min": 0.01,
+          "price_sanity_max": 5.0,
+          "executable": true
+        },
+        {
+          "label": "WPOL/USDT",
+          "base": "WPOL",
+          "quote": "USDT0",
+          "base_address": "0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270",
+          "quote_address": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+          "asset_address": "0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270",
+          "counter_address": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+          "uni_fee": 3000,
+          "dex_a": "quickswap",
+          "dex_b": "sushiswap",
+          "pools": { "quickswap_v2": "0x604229c960e5CACF2aaEAc8Be68Ac07BA9dF81c3", "sushiswap_v2": "0x55FF76BFFC3Cdd9D5FdbBC2ece4528ECcE45047e" },
+          "native_base": true,
+          "price_sanity_min": 0.01,
+          "price_sanity_max": 5.0,
+          "executable": false
+        },
+        {
+          "label": "WETH/USDC",
+          "base": "WETH",
+          "quote": "USDC",
+          "base_address": "0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619",
+          "quote_address": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+          "asset_address": "0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619",
+          "counter_address": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+          "uni_fee": 500,
+          "loan_min": 1,
+          "loan_max": 20,
+          "dex_a": "uniswap",
+          "dex_b": "quickswap",
+          "pools": { "uniswap_v3": "0x45dDa9cb7c25131DF268515131f647d726f50608", "quickswap_v2": "0x853Ee4b2A13f8a742d64C8F088bE7bA2131f670d" },
+          "native_base": false,
+          "price_sanity_min": 100,
+          "price_sanity_max": 10000,
+          "executable": true
+        }
+      ],
+      "strategy": {
+        "scan_interval_ms": 2000,
+        "fire_threshold": 0.55,
+        "min_profitable_spread_pct": 0.46,
+        "spread_override_pct": 0.46,
+        "warmup_cycles": 20
+      },
+      "risk": {
+        "loan_ratio": 0.15,
+        "loan_min_wmatic": 1000,
+        "loan_max_wmatic": 150000,
+        "min_liquidity_usd": 10000,
+        "price_sanity_min": 0.01,
+        "price_sanity_max": 5.0,
+        "gas_limit": 800000
+      },
+      "security": {
+        "active": true,
+        "emergency_stop": false,
+        "whitelist_dex": ["uniswap", "quickswap"],
+        "require_cross_dex": true,
+        "max_consecutive_failures": 3,
+        "circuit_breaker_cooldown_ms": 60000
+      },
+      "detection": {
+        "normal_gas_gwei": 30,
+        "normal_spread_pct": 0.05,
+        "normal_liquidity_usd": 150000,
+        "thresholds": { "gas_spike_x": 3.0, "spread_spike_x": 3.0, "liquidity_drain_pct": 0.20, "wash_volume_x": 5.0 }
+      },
+      "execution": {
+        "log_file": "arb.log",
+        "log_tail_lines": 20,
+        "tx_wait_confirmations": 1,
+        "sim_mode": false
+      },
+      "source_fidelity": {
+        "persona_block_present": true,
+        "persona_migrated": false,
+        "note": "decorative persona strings intentionally not carried into the arbitrage schema"
+      }
+    },
+
+    "ethereum_aave": {
+      "source": "past conversation record + reviewed dry-run documents",
+      "source_status": "DESIGN_RECORD_PLUS_SCRIPT_CONSTANTS",
+      "reverified_here": false,
+      "network": {
+        "name": "ethereum-mainnet",
+        "chain_id": 1,
+        "rpc_url": "https://ethereum-rpc.publicnode.com",
+        "rpc_status": "CONFIRMED_DEFAULT_FROM_ZERO_CORE"
+      },
+      "token_map": {
+        "WETH": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "USDC": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "USDT": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+        "DAI": "0x6b175474e89094c44da98b954eedeac495271d0f",
+        "WBTC": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+        "address_source": "zero_arbitrage_dry_run.py TOKENS",
+        "status": "SOURCE_CONSTANT_NOT_ONCHAIN_VERIFIED"
+      },
+      "flash_loan": {
+        "provider": "aave_v3",
+        "method": "flashLoanSimple",
+        "method_signature": "flashLoanSimple(address,address,uint256,bytes,uint16)",
+        "signature_status": "VERIFY_AGAINST_DEPLOYED_ABI",
+        "asset": "WETH",
+        "pool_address": null,
+        "pool_address_status": "NOT_IN_REVIEWED_DOCUMENTS",
+        "receiver_contract": null,
+        "receiver_contract_status": "NOT_DEPLOYED",
+        "premium_bps": 5,
+        "premium_bps_source": "zero_arbitrage_dry_run.py FLASH_LOAN_FEE_BPS",
+        "premium_bps_status": "CONSTANT_NOT_ONCHAIN_VERIFIED",
+        "gas_units": { "flash_loan_single": 300000, "single_swap": 150000, "multi_hop": 450000 },
+        "slippage_bps": 50
+      },
+      "requested_amount": { "value": 50000, "unit": "WETH", "status": "DESIGN_TARGET_ONLY", "borrowability": "UNKNOWN" },
+      "observed_amounts_in_documents": { "roundtrip_input_eth": 91, "cost_example_principal_eth": 100 },
+      "path": ["WETH", "USDC", "WETH"],
+      "route_candidates": ["LI.FI"],
+      "route_status": "CANDIDATE_ONLY",
+      "data_sources": [
+        "coingecko.com (simple/price)",
+        "ethereum-rpc.publicnode.com (eth_gasPrice)",
+        "yields.llama.fi (pools)",
+        "li.quest (v1/advanced/routes)"
+      ],
+      "snapshots": {
+        "v1": { "created_utc": "2026-11-22T21:35:19Z", "weth_usd": 1722.41, "gas_gwei": 0.1078, "verified_profit": "UNKNOWN", "lifi_quotes": "ABSENT", "roundtrip": "ABSENT" },
+        "v2": { "created_utc": "2026-11-22T21:48:22Z", "weth_usd": 1721.88, "gas_gwei": 0.1113, "verified_profit": "UNKNOWN", "lifi_quotes": "ABSENT", "roundtrip": "ABSENT" },
+        "v3": {
+          "created_utc": "2026-11-22T21:52:48Z",
+          "weth_usd": 1720.95,
+          "eth_usd": 1721.09,
+          "gas_gwei": 0.117,
+          "lifi_input": "91 ETH (WETH -> USDC)",
+          "lifi_venues": 8,
+          "best_dex": "Kyberswap",
+          "best_to_usd": 156123.03,
+          "worst_dex": "LI.FI Intents",
+          "worst_to_usd": 155818.43,
+          "spread_pct": 0.195485,
+          "breakeven_pct": 0.55,
+          "profitable": false,
+          "verified_profit": "VERIFIED_NOT_PROFITABLE",
+          "verified_profit_eth": 0.17698087,
+          "verified_profit_usd": 304.6,
+          "roundtrip": "ABSENT"
+        }
+      }
+    }
+  },
+
+  "reconciliation": {
+    "polygon": {
+      "source": "MEV_PRIDE.json",
+      "executable_flags_actual": { "WPOL/USDC": true, "WPOL/USDT": false, "WETH/USDC": true },
+      "corrections_to_earlier_summary": [
+        "executable is per-pair, not one profile-wide flag: WPOL/USDT is false"
+      ],
+      "findings": [
+        {
+          "id": "WHITELIST_EXCLUDES_USED_DEX",
+          "detail": "security.whitelist_dex = [uniswap, quickswap] but WPOL/USDT trades quickswap_v2 <-> sushiswap_v2",
+          "impact": "that pair cannot pass its own whitelist check; sushiswap is in dex_targets but not whitelisted"
+        },
+        {
+          "id": "GLOBAL_VS_PAIR_SANITY_RANGE",
+          "detail": "risk.price_sanity_min/max = 0.01/5.0 while WETH/USDC pair sets 100/10000",
+          "impact": "global range would reject every WETH/USDC price; per-pair values must win"
+        },
+        {
+          "id": "BASE_QUOTE_CONVENTION_INCONSISTENT",
+          "detail": "WPOL/USDC has base=USDC quote=WPOL, but WPOL/USDT has base=WPOL quote=USDT0",
+          "impact": "the label and the base/quote fields disagree between pairs"
+        },
+        {
+          "id": "USDT0_SYMBOL_VS_USDT_ADDRESS",
+          "detail": "quote symbol is USDT0 while quote_address 0xc2132D05D31c914a87C6611C10748AEb04B58e8F is the USDT token on polygon",
+          "impact": "symbol and address disagree; must be resolved before price feeds are trusted"
+        },
+        {
+          "id": "LEGACY_WMATIC_NAMING",
+          "detail": "risk.loan_min_wmatic / loan_max_wmatic use the pre-migration WMATIC name while the asset is WPOL",
+          "impact": "naming only if both are 18 decimals, unverified here"
+        },
+        {
+          "id": "LOAN_RATIO_BASE_UNDEFINED",
+          "detail": "risk.loan_ratio = 0.15 with no stated base (pool balance? wallet? loan_max?)",
+          "impact": "cannot be applied deterministically"
+        },
+        {
+          "id": "DUPLICATE_SPREAD_THRESHOLDS",
+          "detail": "min_profitable_spread_pct = 0.46 and spread_override_pct = 0.46 while fire_threshold = 0.55",
+          "impact": "three thresholds, unclear which gates execution"
+        },
+        {
+          "id": "SIM_MODE_FALSE",
+          "detail": "execution.sim_mode = false and security.active = true in the source",
+          "impact": "source intends live mode; this integration keeps dry_run true until human APPROVE"
+        },
+        {
+          "id": "UNI_FEE_UNITS",
+          "detail": "uni_fee values 500 / 3000 / 500 are hundredths of a bip (0.05% / 0.30%)",
+          "impact": "unit assumed from Uniswap V3 convention; not stated in source"
+        }
+      ],
+      "same_number_different_meaning": {
+        "value": 0.55,
+        "polygon": "strategy.fire_threshold (percent spread to trigger)",
+        "ethereum": "ZERO_ARBITRAGE_DRY_RUN breakeven_pct (cost break-even)",
+        "rule": "must not be merged"
+      }
+    },
+    "ethereum": {
+      "baseline": "ZERO_ARBITRAGE_DRY_RUN.v3.json",
+      "hash_semantics": {
+        "content_sha256": "sha256 of json.dumps(body, sort_keys=True, ensure_ascii=False) computed BEFORE the integrity key is inserted",
+        "config_sha256": "sha256 of json.dumps(CONFIG, sort_keys=True)",
+        "not_equal_to_file_sha256": true,
+        "recomputed_here": false
+      },
+      "version_findings": [
+        { "id": "SCHEMA_STRING_NEVER_BUMPED", "detail": "v1/v2/v3 all declare schema ZERO_ARBITRAGE_DRY_RUN.v1" },
+        { "id": "GENERATOR_WRITES_V4", "detail": "OUT = ROOT/docs/ZERO_ARBITRAGE_DRY_RUN.v4.json" },
+        { "id": "V3_MISSING_ROUNDTRIP", "detail": "script writes roundtrip_arbitrage when Li.Fi is OK; v3 has Li.Fi OK and no roundtrip key" },
+        { "id": "LIFI_ONLY_IN_V3", "detail": "v1/v2 use coingecko + defillama only" },
+        { "id": "SNAPSHOT_DRIFT", "detail": "WETH 1722.41 -> 1721.88 -> 1720.95 USD, gas 0.1078 -> 0.1113 -> 0.117 gwei over 17 minutes" }
+      ],
+      "known_defects": [
+        { "id": "DEAD_NET_PROFIT", "detail": "calculate_net_profit() adds costs[\"gas_cost_eth\"] * 0 and is never called" },
+        { "id": "DEAD_OPPORTUNITY_FN", "detail": "calculate_arbitrage_opportunity() is never called" },
+        { "id": "UNUSED_DEX_LIST", "detail": "DEX_LIST declared and never referenced" },
+        { "id": "BROAD_EXCEPT", "detail": "http_get_json catches Exception and returns an _error object" },
+        { "id": "HARDCODED_BREAKEVEN", "detail": "0.55 hardcoded in the lifi block and in the reason string" },
+        { "id": "SPREAD_MISLABELED_AS_PROFIT", "detail": "verified_profit_usd = best_to_usd - worst_to_usd for the same direction (156123.03 - 155818.43 = 304.60)" },
+        { "id": "TWO_MEASURES_ONE_OBJECT", "detail": "verified_profit label uses spread_pct vs 0.55 while verified_profit_eth/usd use spread_usd" },
+        { "id": "V4_OVERWRITE", "detail": "--write dumps to a fixed v4 path and overwrites it each run" }
+      ]
+    },
+    "conflicts_left_unresolved": [
+      {
+        "field": "ethereum_aave.requested_amount",
+        "values": ["50000 WETH (operator record)", "91 ETH (documents roundtrip input)", "100 ETH (documents cost example)"],
+        "resolution": "kept side by side"
+      },
+      {
+        "field": "ethereum_aave.flash_loan.premium_bps",
+        "values": ["5 (script constant)", "current on-chain value unknown"],
+        "resolution": "5 recorded as CONSTANT_NOT_ONCHAIN_VERIFIED"
+      }
+    ]
+  },
+
+  "guards": {
+    "human_approval": "REQUIRED",
+    "approval_token": "APPROVE",
+    "dry_run": true,
+    "simulate_before_send": true,
+    "abort_on": ["net_profit <= 0", "simulation_revert", "gas_price > gas_ceiling_gwei", "slippage_bps > max_slippage_bps", "deadline_expired", "amount > max_loan_wei"],
+    "max_loan_wei": null,
+    "gas_ceiling_gwei": null,
+    "max_slippage_bps": 50,
+    "deadline_seconds": 30,
+    "private_key_handling": "NEVER_IN_JSON_NEVER_IN_OUTPUT",
+    "source_flag_policy": "polygon source has sim_mode=false; profile value preserved, effective mode stays dry_run until APPROVE"
+  },
+
+  "shared_process": {
+    "state_machine": [
+      { "state": "IDLE", "next": "PRECHECK" },
+      { "state": "PRECHECK", "next": "QUOTE", "abort": "GUARD_FAILED" },
+      { "state": "QUOTE", "next": "SIMULATE", "abort": "NO_ROUTE" },
+      { "state": "SIMULATE", "next": "AWAIT_APPROVAL", "abort": "SIMULATION_REVERT" },
+      { "state": "AWAIT_APPROVAL", "next": "SEND", "abort": "APPROVAL_DENIED" },
+      { "state": "SEND", "next": "VERIFY", "abort": "TX_FAILED" },
+      { "state": "VERIFY", "next": "SETTLE", "abort": "REVERTED" },
+      { "state": "SETTLE", "next": "REPORT", "abort": "UNKNOWN" }
+    ],
+    "preflight": [
+      "confirm profile chain_id matches the rpc endpoint",
+      "confirm every pool address resolves to deployed code",
+      "confirm token decimals and fee config per pair",
+      "confirm pair dexes are inside that profile whitelist",
+      "simulate full call via eth_call",
+      "confirm net_profit > min_net_profit_wei"
+    ],
+    "economics": {
+      "gross_profit_formula": "sell_out_amount - repay_amount",
+      "repay_amount_formula": "loan_amount * (1 + premium_bps / 10000)",
+      "net_profit_formula": "gross - premium - buy_fee - sell_fee - gas - slippage_buffer",
+      "guaranteed_profit": false
+    },
+    "report": {
+      "schema": "FLASH_ARBITRAGE_REPORT.v1",
+      "fields": ["profile", "chain_id", "block_number", "pair", "amount", "gross_profit", "costs", "net_profit", "gas_used", "tx_hash", "status"]
+    }
+  },
+
+  "pending_reconciliation": [
+    { "file": "MEV_PRIDE.json", "status": "OBTAINED_AND_REVIEWED", "note": "polygon source, integrated verbatim" },
+    { "file": "zero_arbitrage_dry_run.py", "status": "OBTAINED_AND_REVIEWED", "note": "generator; writes v4" },
+    { "file": "docs/ZERO_ARBITRAGE_DRY_RUN.v3.json", "status": "OBTAINED_AND_REVIEWED", "note": "baseline; lacks roundtrip_arbitrage" }
+  ],
+
+  "unknowns": [
+    "current on-chain aave premium",
+    "all pool liquidity, price and fee data",
+    "current arbitrage opportunity and net profit",
+    "receiver contract / polygon executor deployment state",
+    "50000 WETH borrowability",
+    "v4 output (never generated in the reviewed set)",
+    "file-level sha256 of the reviewed documents",
+    "polygon token decimals (WPOL/WETH/USDC/USDT)"
+  ],
+
+  "next_action": [
+    "resolve WHITELIST_EXCLUDES_USED_DEX before trusting WPOL/USDT",
+    "resolve USDT0 symbol vs USDT address",
+    "decide whether to fix the generator defects before the next dry run",
+    "capture a v4 dry run to obtain roundtrip_arbitrage",
+    "require human APPROVE before any send"
+  ]
+}

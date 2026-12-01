@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+
+# scratch: logs, status, and the signed raw tx kept by --hold
+.tmp/

@@ -1,0 +1,384 @@
+{
+  "schema": "AUGUSTINUS_REPL.v1",
+  "license": "JSSH-2026-0001",
+  "runtime": {
+    "kernel": "4.20.69-ish",
+    "node": "v16.11.1",
+    "arch": "ia32"
+  },
+  "status": "BLOCKED",
+  "execution": "READ_ONLY",
+  "event_history": [
+    { "id": "Q00000001", "kind": "QUESTION", "value": "status", "timestamp": "2026-11-10T05:55:43.814Z" },
+    {
+      "id": "A00000002",
+      "kind": "ANSWER",
+      "value": {
+        "status": "OBSERVED",
+        "data": { "architecture": "ia32", "source_exists": true, "kernel_tree": "UNKNOWN", "build": "NOT_BUILT", "module_loaded": false, "proc": false }
+      },
+      "timestamp": "2026-11-10T05:55:43.834Z"
+    },
+    { "id": "Q00000003", "kind": "QUESTION", "value": "exit", "timestamp": "2026-11-10T05:55:43.852Z" },
+    { "id": "Q00000004", "kind": "QUESTION", "value": "exit", "timestamp": "2026-11-10T06:12:28.427Z" },
+    {
+      "id": "A00000005",
+      "kind": "ANSWER",
+      "value": { "status": "SESSION_CLOSED", "data": { "execution": "READ_ONLY" } },
+      "timestamp": "2026-11-10T06:12:28.448Z"
+    },
+    { "id": "Q00000006", "kind": "QUESTION", "value": "exit", "timestamp": "2026-11-10T06:47:43.885Z" },
+    {
+      "id": "A00000007",
+      "kind": "ANSWER",
+      "value": { "status": "SESSION_CLOSED", "data": { "execution": "READ_ONLY" } },
+      "timestamp": "2026-11-10T06:47:43.920Z"
+    },
+    { "id": "Q00000008", "kind": "QUESTION", "value": "printf '%s\\n' '=== TERMINAL ==='", "timestamp": "2026-11-10T07:04:11.480Z" },
+    {
+      "id": "A00000009",
+      "kind": "ANSWER",
+      "value": { "status": "UNKNOWN_COMMAND", "data": { "command": "printf '%s\\n' '=== TERMINAL ==='" } },
+      "timestamp": "2026-11-10T07:04:11.504Z"
+    },
+    { "id": "Q00000010", "kind": "QUESTION", "value": "stty size 2>&1", "timestamp": "2026-11-10T07:04:11.552Z" },
+    {
+      "id": "A00000011",
+      "kind": "ANSWER",
+      "value": { "status": "UNKNOWN_COMMAND", "data": { "command": "stty size 2>&1" } },
+      "timestamp": "2026-11-10T07:04:11.557Z"
+    },
+    { "id": "Q00000012", "kind": "QUESTION", "value": "printf '%s\\n' '=== JS ==='", "timestamp": "2026-11-10T07:04:11.624Z" },
+    {
+      "id": "A00000013",
+      "kind": "ANSWER",
+      "value": { "status": "UNKNOWN_COMMAND", "data": { "command": "printf '%s\\n' '=== JS ==='" } },
+      "timestamp": "2026-11-10T07:04:11.628Z"
+    },
+    { "id": "Q00000014", "kind": "QUESTION", "value": "cat .SyStEm.js", "timestamp": "2026-11-10T07:04:11.678Z" },
+    {
+      "id": "A00000015",
+      "kind": "ANSWER",
+      "value": { "status": "UNKNOWN_COMMAND", "data": { "command": "cat .SyStEm.js" } },
+      "timestamp": "2026-11-10T07:04:11.683Z"
+    },
+    { "id": "Q00000016", "kind": "QUESTION", "value": "printf '%s\\n' '=== JSON ==='", "timestamp": "2026-11-10T07:04:11.807Z" },
+    {
+      "id": "A00000017",
+      "kind": "ANSWER",
+      "value": { "status": "UNKNOWN_COMMAND", "data": { "command": "printf '%s\\n' '=== JSON ==='" } },
+      "timestamp": "2026-11-10T07:04:11.817Z"
+    },
+    { "id": "Q00000018", "kind": "QUESTION", "value": "cat .SyStEm.json", "timestamp": "2026-11-10T07:04:21.240Z" },
+    {
+      "id": "A00000019",
+      "kind": "ANSWER",
+      "value": { "status": "UNKNOWN_COMMAND", "data": { "command": "cat .SyStEm.json" } },
+      "timestamp": "2026-11-10T07:04:21.255Z"
+    },
+    { "id": "Q00000020", "kind": "QUESTION", "value": "exit", "timestamp": "2026-11-10T07:04:28.922Z" },
+    {
+      "id": "A00000021",
+      "kind": "ANSWER",
+      "value": { "status": "SESSION_CLOSED", "data": { "execution": "READ_ONLY" } },
+      "timestamp": "2026-11-10T07:04:28.937Z"
+    },
+    { "id": "Q00000022", "kind": "QUESTION", "value": "{\"command\":", "timestamp": "2026-11-10T07:20:00.207Z" },
+    {
+      "id": "A00000023",
+      "kind": "ANSWER",
+      "value": {
+        "status": "ERROR",
+        "data": {
+          "error_code": "JSON_PARSE_ERROR",
+          "severity": "ERROR",
+          "origin": { "source": ".SyStEm.js", "line": 568, "column": 27 },
+          "target": { "component": "COMMAND_PARSER" },
+          "message": "Unexpected end of JSON input",
+          "execution": "REJECTED",
+          "resolution": "UNKNOWN"
+        }
+      },
+      "timestamp": "2026-11-10T07:20:00.244Z"
+    },
+    { "id": "Q00000024", "kind": "QUESTION", "value": "exit", "timestamp": "2026-11-10T07:20:00.277Z" },
+    {
+      "id": "A00000025",
+      "kind": "ANSWER",
+      "value": { "status": "SESSION_CLOSED", "data": { "execution": "READ_ONLY" } },
+      "timestamp": "2026-11-10T07:20:00.283Z"
+    },
+    { "id": "A00000026", "kind": "ANSWER", "value": { "status": "SESSION_CLOSED", "data": { "execution": "READ_ONLY" } }, "timestamp": "2026-11-10T07:32:12.967Z" },
+    { "id": "A00000027", "kind": "ANSWER", "value": { "status": "SESSION_CLOSED", "data": { "execution": "READ_ONLY" } }, "timestamp": "2026-11-10T07:32:42.584Z" },
+    { "id": "A00000028", "kind": "ANSWER", "value": { "status": "SESSION_CLOSED", "data": { "execution": "READ_ONLY" } }, "timestamp": "2026-11-10T07:41:51.269Z" },
+    { "id": "A00000029", "kind": "ANSWER", "value": { "status": "SESSION_CLOSED", "data": { "execution": "READ_ONLY" } }, "timestamp": "2026-11-10T07:44:01.525Z" },
+    { "id": "A00000030", "kind": "ANSWER", "value": { "status": "SESSION_CLOSED", "data": { "execution": "READ_ONLY" } }, "timestamp": "2026-11-10T07:52:32.427Z" },
+    { "id": "A00000031", "kind": "ANSWER", "value": { "status": "SESSION_CLOSED", "data": { "execution": "READ_ONLY" } }, "timestamp": "2026-11-10T07:53:16.224Z" },
+    { "id": "A00000032", "kind": "ANSWER", "value": { "status": "SESSION_CLOSED", "data": { "execution": "READ_ONLY" } }, "timestamp": "2026-11-10T08:01:27.753Z" },
+    { "id": "A00000033", "kind": "ANSWER", "value": { "status": "SESSION_CLOSED", "data": { "execution": "READ_ONLY" } }, "timestamp": "2026-11-10T08:07:32.838Z" },
+    { "id": "A00000034", "kind": "ANSWER", "value": { "status": "SESSION_CLOSED", "data": { "execution": "READ_ONLY" } }, "timestamp": "2026-11-10T12:54:26.064Z" },
+    { "id": "A00000035", "kind": "ANSWER", "value": { "status": "SESSION_CLOSED", "data": { "execution": "READ_ONLY" } }, "timestamp": "2026-11-10T12:55:22.452Z" },
+    { "id": "A00000036", "kind": "ANSWER", "value": { "status": "SESSION_CLOSED", "data": { "execution": "READ_ONLY" } }, "timestamp": "2026-11-10T15:16:53.517Z" },
+    {
+      "id": "A00000037",
+      "kind": "ANSWER",
+      "value": {
+        "status": "OBSERVED",
+        "data": { "architecture": "ia32", "source_exists": true, "kernel_tree": "UNKNOWN", "build": "NOT_BUILT", "module_loaded": false, "proc": false }
+      },
+      "timestamp": "2026-11-10T17:28:23.785Z"
+    },
+    {
+      "id": "A00000038",
+      "kind": "ANSWER",
+      "value": {
+        "status": "BLOCKED",
+        "data": {
+          "reason": "MATCHING_KERNEL_BUILD_TREE_NOT_FOUND",
+          "candidates": {
+            "kernel_candidates": [
+              {
+                "path": "/lib/modules/4.20.69-ish/build",
+                "realpath": "/usr/src/zero-kernel-headers",
+                "exists": true,
+                "missing": ["Makefile", ".config", "Module.symvers", "include/generated/autoconf.h", "include/config/auto.conf", "scripts/Makefile.build"],
+                "kernelrelease": null,
+                "make_status": "NOT_EXECUTED",
+                "release_match": "UNKNOWN",
+                "complete": false
+              },
+              {
+                "path": "/lib/modules/4.20.69-ish/source",
+                "realpath": "/lib/modules/4.20.69-ish/source",
+                "exists": false,
+                "missing": ["Makefile", ".config", "Module.symvers", "include/generated/autoconf.h", "include/config/auto.conf", "scripts/Makefile.build"],
+                "kernelrelease": null,
+                "make_status": "NOT_EXECUTED",
+                "release_match": "UNKNOWN",
+                "complete": false
+              },
+              {
+                "path": "/usr/src/linux-headers-4.20.69-ish",
+                "realpath": "/usr/src/linux-headers-4.20.69-ish",
+                "exists": true,
+                "missing": ["Makefile", ".config", "Module.symvers", "include/generated/autoconf.h", "include/config/auto.conf", "scripts/Makefile.build"],
+                "kernelrelease": null,
+                "make_status": "NOT_EXECUTED",
+                "release_match": "UNKNOWN",
+                "complete": false
+              },
+              {
+                "path": "/usr/src/linux-4.20.69-ish",
+                "realpath": "/usr/src/linux-4.20.69-ish",
+                "exists": false,
+                "missing": ["Makefile", ".config", "Module.symvers", "include/generated/autoconf.h", "include/config/auto.conf", "scripts/Makefile.build"],
+                "kernelrelease": null,
+                "make_status": "NOT_EXECUTED",
+                "release_match": "UNKNOWN",
+                "complete": false
+              }
+            ],
+            "kernel_evidence": {
+              "running_release": "4.20.69-ish",
+              "proc_version": {
+                "path": "/proc/version",
+                "exists": true,
+                "readable": true,
+                "bytes": 0,
+                "content": "Linux version 4.20.69-ish SUPER AWESOME May 20 2023 23:41:32"
+              },
+              "proc_config_gz": { "path": "/proc/config.gz", "exists": false, "error": "ENOENT" },
+              "boot": [
+                { "name": "initramfs-x86_64.img", "directory": false },
+                { "name": "vmlinuz-x86_64", "directory": false }
+              ],
+              "modules_directory": [{ "name": "4.20.69-ish", "directory": true }],
+              "current_modules": {
+                "path": "/lib/modules/4.20.69-ish",
+                "exists": true,
+                "entries": [{ "name": "build", "directory": true }]
+              },
+              "vermagic": { "tool": "modinfo", "state": "NOT_TESTED", "current_module": "zero_augustinus_kmod" },
+              "build_tree_status": "UNKNOWN"
+            }
+          }
+        }
+      },
+      "timestamp": "2026-11-10T17:39:18.556Z"
+    }
+  ],
+  "json_native": {
+    "schema": "ZERO_JSON_NATIVE.v1",
+    "status": "INTEGRATED",
+    "history": [{ "event": "JSON_NATIVE_REGISTERED", "timestamp": "2026-11-10T15:27:05.547Z", "runtime": "v16.11.1" }],
+    "capabilities": ["STATUS", "INSPECT", "CANONICAL_CANDIDATE", "SHA256_VERIFY", "FUNCTIONAL_JSON_DECOY", "HUMAN_GATED_PROMPT"],
+    "rfc8785": "UNKNOWN",
+    "restart_persistence": "NOT_VERIFIED",
+    "presentation": {
+      "schema": "ZERO_PRESENTATION.v1",
+      "status": "CONFIGURED",
+      "theme": "RUSTED_METAL",
+      "palette": {
+        "gold": "#B08A45",
+        "antique": "#D0AD68",
+        "red": "#A74735",
+        "crimson": "#C43B3B",
+        "copper": "#B87345",
+        "silver": "#A9A9A9",
+        "blue": "#6489A5",
+        "green": "#47866A",
+        "violet": "#8064A2",
+        "ivory": "#E5DCC8",
+        "brown": "#704B32",
+        "charcoal": "#36332D"
+      },
+      "banner": {
+        "title": "ZERO :: AUGUSTINUS",
+        "subtitle": "RUSTED METAL / JSSH CONTROL CENTER",
+        "license": "JSSH-2026-0001",
+        "border": "DOUBLE_LINE",
+        "runtime_display": true
+      },
+      "command_colors": {
+        "help": "gold",
+        "status": "green",
+        "inspect": "blue",
+        "build": "copper",
+        "load": "red",
+        "proc": "violet",
+        "exit": "silver"
+      },
+      "execution_display": {
+        "default": "READ_ONLY",
+        "build_load": "EXPLICIT_COMMANDS_ONLY",
+        "json_native": "UNKNOWN_PRESERVED"
+      }
+    },
+    "lethal_weapon": {
+      "schema": "LETHAL_WEAPON_AUGUSTINUS.v1",
+      "status": "CONFIGURED",
+      "authorization": "USER_APPROVED",
+      "mode": "JSON_NATIVE",
+      "integration": {
+        "role": "KERNEL_TRANSITION_SUPPORT",
+        "collection": "/root/lethal_weapon_merged.json",
+        "chunk_index": "/root/lethal_chunk_index.json",
+        "manifest": "/root/lethal_weapon_manifest_04.json",
+        "observed_collection_chunks": 1978,
+        "observed_index_items": 1978,
+        "count_match": true
+      },
+      "controls": {
+        "human_gate": true,
+        "real_execution": false,
+        "kernel_switch": "NOT_EXECUTED",
+        "evidence_verification": "PENDING",
+        "unknown_preserved": true
+      }
+    },
+    "architecture_state": {
+      "schema": "ZERO_ARCHITECTURE_STATE.v1",
+      "license": "JSSH-2026-0001",
+      "mode": "READ_ONLY_INHERITANCE",
+      "hierarchy": ["GENESIS", "ZERO_NODE", "ZERO_CORE", "JSSH", "JSON_NATIVE", "AUGUSTINUS"],
+      "parallel_components": ["JCS", "DAG", "DSL_HASH", "DSL_ED"],
+      "system_integration": {
+        "component": "SyStEm",
+        "existing_json_native": "PRESERVED",
+        "existing_jcs": "PRESERVED",
+        "existing_dsl_hash": "PRESERVED",
+        "dns_router": "EXISTING_ROUTER_PRESERVED"
+      },
+      "root_layers": { "status": "UNKNOWN", "layers": ["ROOT_1", "ROOT_2", "ROOT_3", "ROOT_4", "ROOT_5", "ROOT_6", "ROOT_7"] },
+      "verification": {
+        "rfc8785": "UNKNOWN",
+        "keccak_256": "UNKNOWN",
+        "ed25519": "UNKNOWN",
+        "authority_implementation": "UNKNOWN",
+        "restart_persistence": "NOT_VERIFIED",
+        "node16_runtime": "NOT_VERIFIED"
+      },
+      "evidence_policy": {
+        "unknown_preserved": true,
+        "evidence_before_certainty": true,
+        "no_fabricated_evidence": true,
+        "read_only_default": true,
+        "human_approval_required_for_mutation": true
+      }
+    }
+  },
+  "architecture": "ia32",
+  "source_exists": true,
+  "kernel_tree": "UNKNOWN",
+  "build": "NOT_BUILT",
+  "module_loaded": false,
+  "proc": false,
+  "reason": "MATCHING_KERNEL_BUILD_TREE_NOT_FOUND",
+  "candidates": {
+    "kernel_candidates": [
+      {
+        "path": "/lib/modules/4.20.69-ish/build",
+        "realpath": "/usr/src/zero-kernel-headers",
+        "exists": true,
+        "missing": ["Makefile", ".config", "Module.symvers", "include/generated/autoconf.h", "include/config/auto.conf", "scripts/Makefile.build"],
+        "kernelrelease": null,
+        "make_status": "NOT_EXECUTED",
+        "release_match": "UNKNOWN",
+        "complete": false
+      },
+      {
+        "path": "/lib/modules/4.20.69-ish/source",
+        "realpath": "/lib/modules/4.20.69-ish/source",
+        "exists": false,
+        "missing": ["Makefile", ".config", "Module.symvers", "include/generated/autoconf.h", "include/config/auto.conf", "scripts/Makefile.build"],
+        "kernelrelease": null,
+        "make_status": "NOT_EXECUTED",
+        "release_match": "UNKNOWN",
+        "complete": false
+      },
+      {
+        "path": "/usr/src/linux-headers-4.20.69-ish",
+        "realpath": "/usr/src/linux-headers-4.20.69-ish",
+        "exists": true,
+        "missing": ["Makefile", ".config", "Module.symvers", "include/generated/autoconf.h", "include/config/auto.conf", "scripts/Makefile.build"],
+        "kernelrelease": null,
+        "make_status": "NOT_EXECUTED",
+        "release_match": "UNKNOWN",
+        "complete": false
+      },
+      {
+        "path": "/usr/src/linux-4.20.69-ish",
+        "realpath": "/usr/src/linux-4.20.69-ish",
+        "exists": false,
+        "missing": ["Makefile", ".config", "Module.symvers", "include/generated/autoconf.h", "include/config/auto.conf", "scripts/Makefile.build"],
+        "kernelrelease": null,
+        "make_status": "NOT_EXECUTED",
+        "release_match": "UNKNOWN",
+        "complete": false
+      }
+    ],
+    "kernel_evidence": {
+      "running_release": "4.20.69-ish",
+      "proc_version": {
+        "path": "/proc/version",
+        "exists": true,
+        "readable": true,
+        "bytes": 0,
+        "content": "Linux version 4.20.69-ish SUPER AWESOME May 20 2023 23:41:32"
+      },
+      "proc_config_gz": { "path": "/proc/config.gz", "exists": false, "error": "ENOENT" },
+      "boot": [
+        { "name": "initramfs-x86_64.img", "directory": false },
+        { "name": "vmlinuz-x86_64", "directory": false }
+      ],
+      "modules_directory": [{ "name": "4.20.69-ish", "directory": true }],
+      "current_modules": {
+        "path": "/lib/modules/4.20.69-ish",
+        "exists": true,
+        "entries": [{ "name": "build", "directory": true }]
+      },
+      "vermagic": { "tool": "modinfo", "state": "NOT_TESTED", "current_module": "zero_augustinus_kmod" },
+      "build_tree_status": "UNKNOWN"
+    }
+  }
+}

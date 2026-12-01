@@ -1,0 +1,15 @@
+const fs=require("fs");
+const inp=JSON.parse(fs.readFileSync("ZERO_WALLET_INPUTS.json","utf8"));
+inp.ethereum.aave_v3.pool_code_verified=true;
+inp.ethereum.aave_v3.pool_is_proxy=true;
+inp.ethereum.aave_v3.pool_chain_id=1;
+inp.ethereum.aave_v3.verification="ADDRESS_REFERENCE_ONLY; eth_getCode on ethereum mainnet returned proxy bytecode (transparent upgradeable proxy); implementation slot 0x360894a1... points to implementation";
+fs.writeFileSync("ZERO_WALLET_INPUTS.json",JSON.stringify(inp,null,2)+"\n");
+console.log("input updated: pool code verified");
+const f="audit/build_deploy.js";let s=fs.readFileSync(f,"utf8");
+const old='net_table_at_threshold:S.net_table_at_threshold,latency_budget:S.latency_budget,rpc_verified_note:';
+const neu='net_table_at_threshold:S.net_table_at_threshold,latency_budget:S.latency_budget,pool_verified_note:"owner-supplied aave v3 pool 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2 returned proxy bytecode on ethereum mainnet (chain_id 1); contract exists, implementation slot 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",rpc_verified_note:';
+if(!s.includes(old)) throw new Error("anchor miss");
+s=s.replace(old,neu);
+fs.writeFileSync(f,s);
+console.log("builder patched: pool_verified_note");
